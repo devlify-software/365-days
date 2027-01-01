@@ -51,12 +51,13 @@ Each project lives in its own zero-padded folder: `001/`, `002/`, `003/`, and so
 | [041](041/) | Multiclass classification strategies | Classification | One-vs-rest and one-vs-one decompositions with linear perceptrons, score/vote comparison, example, and tests |
 | [042](042/) | k-means clustering from scratch | Clustering | Seeded k-means++ initialization, Lloyd assignment/update steps, inertia, example, and tests |
 | [043](043/) | Hierarchical clustering from scratch | Clustering | Agglomerative clustering with single/complete/average linkage, merge history, example, and tests |
+| [044](044/) | DBSCAN clustering from scratch | Clustering | Density-based clustering with core points, noise detection, example, and tests |
 
 ## Daily continuation
 
-The existing daily schedule is set for **05:00 Africa/Lagos**. This repository does not create a second schedule or a GitHub Actions timer.
+The existing daily schedule is set for **05:00 Africa/Lagos**. A read-only daily check workflow (`.github/workflows/daily-check.yml`) also runs at `04:00 UTC` (05:00 Africa/Lagos) to report the latest delivered day and next number.
 
-Project `001` is the initial seed. Each scheduled run checks existing numbered folders and the matching workbook day, then adds the next undelivered project without repeating or overwriting earlier work. Projects through `043` have been delivered; the next project is `044`. Preserve previous work and keep this index updated.
+Project `001` is the initial seed. Each scheduled run checks existing numbered folders and the matching workbook day, then adds the next undelivered project without repeating or overwriting earlier work. Projects through `044` have been delivered; the next project is `045`. Preserve previous work and keep this index updated.
 
 ## Day 001 note
 

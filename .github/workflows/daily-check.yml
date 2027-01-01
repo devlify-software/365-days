@@ -1,0 +1,32 @@
+name: Daily 365-days check
+
+on:
+  schedule:
+    # 04:00 UTC = 05:00 Africa/Lagos
+    - cron: "0 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check-next-day:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Report latest and next project number
+        run: |
+          latest=$(find . -maxdepth 1 -type d -regex '\./[0-9][0-9][0-9]' | sort | tail -n 1 | sed 's|^\./||')
+          if [ -z "$latest" ]; then
+            echo "No numbered project folders found."
+            exit 1
+          fi
+          next=$(printf "%03d" $((10#$latest + 1)))
+          echo "Latest delivered day: $latest"
+          echo "Next day to deliver:  $next"
+          if [ -d "$latest/tests" ] && [ -d "$latest/src" ]; then
+            echo "Running unit tests for Day $latest..."
+            PYTHONPATH="$latest/src" python3 -m unittest discover -s "$latest/tests" -v
+          fi
